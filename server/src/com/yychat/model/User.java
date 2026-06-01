@@ -51,7 +51,7 @@ public class User implements Serializable {
 		this.userID=userID;
 	}
 	public String toString() {
-		String str="ID:"+userID+"名字："+userName+"密码："+password+"email："+email+"telNumbel："+telNumber+"";
+		String str="ID:"+userID+"名字："+userName+"email："+email+"telNumber："+telNumber+"";
 		return str;
 	}
 }

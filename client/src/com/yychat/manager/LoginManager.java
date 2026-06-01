@@ -1,12 +1,13 @@
 package com.yychat.manager;
 
 import java.io.*;
+import com.yychat.util.YYChatLogger;
 
 public class LoginManager {
 	private static String PATH="pwd.txt";
 	private String locUserName;
 	private String locUserPwd;
-	
+
     public LoginManager() {// 初始化登录凭证
     	loadFile();
     }
@@ -19,9 +20,9 @@ public class LoginManager {
             }
             locUserName=parts[0];
         	locUserPwd=parts[1];
-            
+            YYChatLogger.debug("加载凭证成功 userID=" + locUserName);
         }catch (IOException e) {
-            System.err.println("无法加载凭证文件: " + e.getMessage());
+            YYChatLogger.debug("凭证文件不存在，跳过: " + e.getMessage());
         }catch(ArrayIndexOutOfBoundsException e){
         	locUserName="";
         	locUserPwd="";

@@ -22,6 +22,9 @@ public class Message implements Serializable,MessageType{
 	public void setSendTime() {
 		this.sendTime=new Date();
 	}
+	public void setSendTime(Date sendTime) {
+		this.sendTime=sendTime;
+	}
 	public String getMessageType() {
 		return messageType;
 	}

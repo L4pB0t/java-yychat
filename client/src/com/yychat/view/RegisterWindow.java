@@ -12,6 +12,12 @@ import java.awt.event.WindowEvent;
 public class RegisterWindow extends JFrame {
 
 	private static final long serialVersionUID = 1L;
+	private static final Color COLOR_PRIMARY = new Color(59, 130, 246);
+	private static final Color COLOR_PRIMARY_HOVER = new Color(37, 99, 235);
+	private static final Color COLOR_BG = new Color(248, 250, 252);
+	private static final Color COLOR_INPUT_BORDER = new Color(203, 213, 225);
+	private static final Color COLOR_TEXT = new Color(30, 41, 59);
+	private static final Color COLOR_TEXT_LIGHT = new Color(100, 116, 139);
 	private JLabel bq_North;                                 // 顶部logo  模块
 	private JLabel label_user, label_pwd, label_confim_pwd;  // 用户名, 密码, 确认密码  提示
 	private JButton btn_regist;                              // 注册按钮
@@ -30,42 +36,62 @@ public class RegisterWindow extends JFrame {
 		logo.setImage(logo.getImage().getScaledInstance(350, 285,
 				Image.SCALE_DEFAULT));
 		bq_North = new JLabel(logo);   // 存放上方logo
-		
-		
+		bq_North.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
+
 	/* 底部注册栏 */
 		jp_South = new JPanel();    // 存放下方组件
-		btn_regist = new JButton();         // 存放注册按钮的图片
-		// 下方 注册按钮 设置图片
-		ImageIcon ico_login = new ImageIcon("images/registBtn.png");
-		ico_login.setImage(ico_login.getImage().getScaledInstance(220, 40,
-				Image.SCALE_DEFAULT));	
-		// 设置 注册按钮
-		btn_regist.setIcon(ico_login);
-		btn_regist.setBorderPainted(false);
-		btn_regist.setBorder(null);
+		btn_regist = new JButton("注 册");
+		btn_regist.setPreferredSize(new Dimension(220, 42));
+		btn_regist.setBackground(COLOR_PRIMARY);
+		btn_regist.setForeground(Color.WHITE);
 		btn_regist.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		btn_regist.addMouseListener(new java.awt.event.MouseAdapter() {
+			public void mouseEntered(java.awt.event.MouseEvent evt) {
+				btn_regist.setBackground(COLOR_PRIMARY_HOVER);
+			}
+			public void mouseExited(java.awt.event.MouseEvent evt) {
+				btn_regist.setBackground(COLOR_PRIMARY);
+			}
+		});
 		jp_South.add(btn_regist);
 
 		
      /* 中间 输入栏组件 */
 		label_user = new JLabel("用户名", JLabel.CENTER);
-		label_user.setFont(new Font("黑体", Font.PLAIN, 14));
+		label_user.setForeground(COLOR_TEXT);
 		txt_user = new JTextField();
-		
+		txt_user.setPreferredSize(new Dimension(200, 36));
+		txt_user.setBackground(Color.WHITE);
+		txt_user.setForeground(COLOR_TEXT);
+		txt_user.putClientProperty("JTextField.placeholderText", "请输入用户名");
+
 		label_pwd = new JLabel("密   码", JLabel.CENTER);
-		label_pwd.setFont(new Font("黑体", Font.PLAIN, 14));
+		label_pwd.setForeground(COLOR_TEXT);
 		txt_pwd = new JPasswordField();
-		
+		txt_pwd.setPreferredSize(new Dimension(200, 36));
+		txt_pwd.setBackground(Color.WHITE);
+		txt_pwd.setForeground(COLOR_TEXT);
+		txt_pwd.putClientProperty("JTextField.placeholderText", "请输入密码");
+
 		label_confim_pwd = new JLabel("确认密码", JLabel.CENTER);
-		label_confim_pwd.setFont(new Font("黑体", Font.PLAIN, 14));
+		label_confim_pwd.setForeground(COLOR_TEXT);
 		txt_confim_pwd = new JPasswordField();
+		txt_confim_pwd.setPreferredSize(new Dimension(200, 36));
+		txt_confim_pwd.setBackground(Color.WHITE);
+		txt_confim_pwd.setForeground(COLOR_TEXT);
+		txt_confim_pwd.putClientProperty("JTextField.placeholderText", "请再次输入密码");
 		
+		// 密码强度提示
+		JLabel hintLabel = new JLabel("密码长度6-20位", JLabel.CENTER);
+		hintLabel.setFont(new Font("Microsoft YaHei", Font.PLAIN, 11));
+		hintLabel.setForeground(COLOR_TEXT_LIGHT);
+
 		jp_Center = new JPanel();
 		choose = new JTabbedPane();
 		choose.add("用户注册", jp_Center);
-	
+
 		// 添加组件
-		jp_Center.setLayout(new GridLayout(7, 3));
+		jp_Center.setLayout(new GridLayout(8, 3));
 		jp_Center.add(new JLabel());
 		jp_Center.add(new JLabel());
 		jp_Center.add(new JLabel());
@@ -83,6 +109,9 @@ public class RegisterWindow extends JFrame {
 		jp_Center.add(new JLabel());
 		jp_Center.add(label_confim_pwd);
 		jp_Center.add(txt_confim_pwd);
+		jp_Center.add(new JLabel());
+		jp_Center.add(new JLabel());
+		jp_Center.add(hintLabel);
 		jp_Center.add(new JLabel());
 		jp_Center.add(new JLabel());
 		jp_Center.add(new JLabel());
@@ -157,10 +186,10 @@ public class RegisterWindow extends JFrame {
 	});	
 		// 设置窗口
 		setVisible(true);
-		setBounds(200, 50, 350, 600);
+		setBounds(200, 50, 380, 550);
 		setResizable(false);
 		this.setLocationRelativeTo(null);
-		getContentPane().setBackground(Color.white);
-		setTitle("客户端 用户注册");
+		getContentPane().setBackground(COLOR_BG);
+		setTitle("用户注册");
 	}
 }
