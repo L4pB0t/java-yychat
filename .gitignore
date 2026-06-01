@@ -18,8 +18,8 @@
 # Credential files
 **/pwd.txt
 
-# Temporary screenshots
-*.png
+# Temporary screenshots (root level only)
+/*.png
 
 # Old agent skills (replaced by .claude/)
 .agents/
