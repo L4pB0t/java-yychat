@@ -12,6 +12,15 @@ import java.io.ObjectOutputStream;
 import java.util.regex.Pattern;
 
 public class UserInfoPanel extends JFrame {
+    private static final Color COLOR_PRIMARY = new Color(59, 130, 246);
+    private static final Color COLOR_PRIMARY_HOVER = new Color(37, 99, 235);
+    private static final Color COLOR_BG = new Color(248, 250, 252);
+    private static final Color COLOR_INPUT_BORDER = new Color(203, 213, 225);
+    private static final Color COLOR_TEXT = new Color(30, 41, 59);
+    private static final Color COLOR_TEXT_LIGHT = new Color(100, 116, 139);
+    private static final Color COLOR_BORDER = new Color(226, 232, 240);
+    private static final Color COLOR_CARD = new Color(255, 255, 255);
+
     private JPanel cards;
     private JTextField idField, nicknameField, emailField, phoneField,pwdField;
     private JLabel idLabel, nicknameLabel, emailLabel, phoneLabel, avatarLabel;
@@ -22,9 +31,10 @@ public class UserInfoPanel extends JFrame {
     	this.user = user;
         // 设置窗体基本属性
         setTitle("个人信息");
-        setSize(400, 300);
+        setSize(420, 350);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        getContentPane().setBackground(COLOR_BG);
 
         // 初始化CardLayout和容器Panel
         CardLayout cardLayout = new CardLayout();
@@ -32,15 +42,37 @@ public class UserInfoPanel extends JFrame {
 
         // 第一个card: 显示个人信息
         JPanel viewPanel = new JPanel();
+        viewPanel.setBackground(COLOR_CARD);
+        viewPanel.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
         viewPanel.setLayout(new GridLayout(6, 3, 10, 10)); // 使用网格布局
-        
+
         avatarLabel = new JLabel(new ImageIcon("./images/0.jpg")); // 你可以替换为实际的图片路径
-        idLabel = new JLabel("ID: "+user.getUserID());
-        nicknameLabel = new JLabel("昵称: "+user.getUserName());
-        emailLabel = new JLabel("邮箱: "+user.getEmail());
-        phoneLabel = new JLabel("电话: "+user.getTelNubmer());
-        
-        editButton = new JButton("编辑信息");
+        avatarLabel.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(COLOR_BORDER, 1, true),
+            BorderFactory.createEmptyBorder(2, 2, 2, 2)
+        ));
+        idLabel = new JLabel("  ID: "+user.getUserID());
+        idLabel.setForeground(COLOR_TEXT);
+        nicknameLabel = new JLabel("  昵称: "+user.getUserName());
+        nicknameLabel.setForeground(COLOR_TEXT);
+        emailLabel = new JLabel("  邮箱: "+user.getEmail());
+        emailLabel.setForeground(COLOR_TEXT);
+        phoneLabel = new JLabel("  电话: "+user.getTelNubmer());
+        phoneLabel.setForeground(COLOR_TEXT);
+
+        editButton = new JButton("编辑资料");
+        editButton.setBackground(COLOR_PRIMARY);
+        editButton.setForeground(Color.WHITE);
+        editButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        editButton.setPreferredSize(new Dimension(120, 36));
+        editButton.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                editButton.setBackground(COLOR_PRIMARY_HOVER);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                editButton.setBackground(COLOR_PRIMARY);
+            }
+        });
         
         viewPanel.add(new JLabel());
         viewPanel.add(avatarLabel);
@@ -63,35 +95,80 @@ public class UserInfoPanel extends JFrame {
 
         // 第二个card: 填写个人信息
         JPanel editPanel = new JPanel();
+        editPanel.setBackground(COLOR_CARD);
+        editPanel.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
         editPanel.setLayout(new GridLayout(6, 4, 10, 10));
-        
+
+        JLabel idEditLabel = new JLabel("ID:"+ user.getUserID());
+        idEditLabel.setForeground(COLOR_TEXT);
         editPanel.add(new JLabel());
-        editPanel.add(new JLabel("ID:"+ user.getUserID()));
+        editPanel.add(idEditLabel);
         editPanel.add(new JLabel());
         editPanel.add(new JLabel());
-        
+
+        JLabel pwdLabel = new JLabel("密码: ");
+        pwdLabel.setForeground(COLOR_TEXT);
         editPanel.add(new JLabel());
-        editPanel.add(new JLabel("密码: ")); 
-        pwdField = new JTextField(user.getPassword());editPanel.add(pwdField);
+        editPanel.add(pwdLabel);
+        pwdField = new JTextField(user.getPassword());
+        pwdField.setBackground(Color.WHITE);
+        pwdField.setForeground(COLOR_TEXT);
+        pwdField.setPreferredSize(new Dimension(180, 34));
+        pwdField.putClientProperty("JTextField.placeholderText", "请输入密码");
+        editPanel.add(pwdField);
         editPanel.add(new JLabel());
-        
+
+        JLabel nicknameEditLabel = new JLabel("昵称:");
+        nicknameEditLabel.setForeground(COLOR_TEXT);
         editPanel.add(new JLabel());
-        editPanel.add(new JLabel("昵称:"));
-        nicknameField = new JTextField(user.getUserName());editPanel.add(nicknameField);
+        editPanel.add(nicknameEditLabel);
+        nicknameField = new JTextField(user.getUserName());
+        nicknameField.setBackground(Color.WHITE);
+        nicknameField.setForeground(COLOR_TEXT);
+        nicknameField.setPreferredSize(new Dimension(180, 34));
+        nicknameField.putClientProperty("JTextField.placeholderText", "请输入昵称");
+        editPanel.add(nicknameField);
         editPanel.add(new JLabel());
-        
+
+        JLabel emailEditLabel = new JLabel("邮箱:");
+        emailEditLabel.setForeground(COLOR_TEXT);
         editPanel.add(new JLabel());
-        editPanel.add(new JLabel("邮箱:"));
-        emailField = new JTextField(user.getEmail());editPanel.add(emailField);
+        editPanel.add(emailEditLabel);
+        emailField = new JTextField(user.getEmail());
+        emailField.setBackground(Color.WHITE);
+        emailField.setForeground(COLOR_TEXT);
+        emailField.setPreferredSize(new Dimension(180, 34));
+        emailField.putClientProperty("JTextField.placeholderText", "请输入邮箱");
+        editPanel.add(emailField);
         editPanel.add(new JLabel());
-        
+
+        JLabel phoneEditLabel = new JLabel("电话:");
+        phoneEditLabel.setForeground(COLOR_TEXT);
         editPanel.add(new JLabel());
-        editPanel.add(new JLabel("电话:"));
-        phoneField = new JTextField(user.getTelNubmer());editPanel.add(phoneField);
+        editPanel.add(phoneEditLabel);
+        phoneField = new JTextField(user.getTelNubmer());
+        phoneField.setBackground(Color.WHITE);
+        phoneField.setForeground(COLOR_TEXT);
+        phoneField.setPreferredSize(new Dimension(180, 34));
+        phoneField.putClientProperty("JTextField.placeholderText", "请输入电话");
+        editPanel.add(phoneField);
         editPanel.add(new JLabel());
-        
+
         editPanel.add(new JLabel());
-        saveButton = new JButton("保存信息");editPanel.add(saveButton);
+        saveButton = new JButton("保存修改");
+        saveButton.setBackground(COLOR_PRIMARY);
+        saveButton.setForeground(Color.WHITE);
+        saveButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        saveButton.setPreferredSize(new Dimension(120, 36));
+        saveButton.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                saveButton.setBackground(COLOR_PRIMARY_HOVER);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                saveButton.setBackground(COLOR_PRIMARY);
+            }
+        });
+        editPanel.add(saveButton);
         
         cards.add(viewPanel, "View");
         cards.add(editPanel, "Edit");

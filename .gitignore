@@ -1,1 +1,38 @@
+# Compiled class files
 *.class
+
+# Build output
+**/bin/
+
+# IDE files
+*.iml
+.settings/
+.project
+.classpath
+
+# Logs
+*.log
+*.log.lck
+*.log.*
+
+# Credential files
+**/pwd.txt
+
+# Temporary screenshots
+*.png
+
+# Old agent skills (replaced by .claude/)
+.agents/
+
+# Old AGENTS.md (replaced by CLAUDE.md)
+AGENTS.md
+
+# 炼化.md (task file, not part of codebase)
+炼化.md
+
+# JAR dependencies (downloaded separately, see README)
+# *.jar — keep in repo since no build system
+
+# OS files
+.DS_Store
+Thumbs.db

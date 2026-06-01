@@ -8,11 +8,11 @@ public class User implements Serializable {
 	String email;
 	String telNumber;
 	String userType;
-	
+
 	public boolean isEqual(User otherUser) {
-        // 检查userName和userID是否相等
-        return this.userName.equals(otherUser.userName) && this.userID == otherUser.userID;
-}
+	        // 检查userName和userID是否相等
+	        return this.userName.equals(otherUser.userName) && this.userID == otherUser.userID;
+	}
 	public String getUserType() {
 		return userType;
 	}
@@ -51,7 +51,7 @@ public class User implements Serializable {
 		this.userID=userID;
 	}
 	public String toString() {
-		String str="ID:"+userID+"名字："+userName+"密码："+password+"email："+email+"telNumbel："+telNumber+"";
+		String str="ID:"+userID+"名字："+userName+"email："+email+"telNumber："+telNumber+"";
 		return str;
 	}
 }
