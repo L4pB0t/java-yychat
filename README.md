@@ -38,32 +38,32 @@ Java 课程课设 — 基于 Socket 的 QQ 风格聊天应用。
 ## 运行截图
 
 ### 登录界面
-![登录界面](docs/screenshots/01-login.png)
+![登录界面](docs/assets/01-login.png)
 
 渐变背景 + 白色卡片设计，支持记住密码。两个客户端可同时登录不同账号。
 
 ### 好友列表
-![好友列表](docs/screenshots/02-friend-list-empty.png)
+![好友列表](docs/assets/02-friend-list-empty.png)
 
 左侧显示好友列表（带头像和在线状态），底部三个 Tab：好友请求、群聊、个人资料。搜索栏支持实时过滤好友和搜索全站用户。
 
 ### 好友请求
-![好友请求](docs/screenshots/03-friend-request.png)
+![好友请求](docs/assets/03-friend-request.png)
 
 收到好友请求后弹窗显示，输入 `accept` 接受或 `reject` 拒绝。
 
 ### 添加好友成功
-![添加好友成功](docs/screenshots/04-friend-added.png)
+![添加好友成功](docs/assets/04-friend-added.png)
 
 双方同时看到"添加好友成功"确认弹窗，好友列表实时更新。
 
 ### 消息通知
-![消息通知](docs/screenshots/05-chat-notification.png)
+![消息通知](docs/assets/05-chat-notification.png)
 
 收到新消息时弹出通知弹窗，显示发送者和消息内容。标题栏显示 `[新消息!]` 提示。
 
 ### 聊天对话
-![聊天对话](docs/screenshots/06-chat-conversation.png)
+![聊天对话](docs/assets/06-chat-conversation.png)
 
 双方聊天窗口实时同步，消息带时间戳。输入框支持回车发送。
 
@@ -114,7 +114,7 @@ yychat/
 │   ├── src/resources/style.css           JavaFX 样式表
 │   └── flatlaf-3.4.jar                   FlatLaf 主题
 │
-└── docs/screenshots/            运行截图
+└── docs/assets/            运行截图
 ```
 
 ## 如何用 AI Harness 改造课设
